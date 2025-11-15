@@ -1,0 +1,6 @@
+Method,MRT memory,BART memory,MRIReco memory
+"Direct reconstruction",2.00,6.30,3.00
+"Tikhonov regularization",6.34,6.31,5.50
+"2D Wavelet regularization",7.17,6.34,7.50
+"2D Total Variation regularization",4.67,11.30,10.50
+"2D Wavelet + 2D Total Variation regularization",8.84,12.81,

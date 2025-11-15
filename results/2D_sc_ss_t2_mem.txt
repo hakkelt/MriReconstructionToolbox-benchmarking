@@ -1,0 +1,169 @@
+2D Shepp-Logan Phantom Reconstruction Demo
+Data size: 256x256
+Julia Version 1.12.1
+Commit ba1e628ee49 (2025-10-17 13:02 UTC)
+Build Info:
+  Official https://julialang.org release
+Platform Info:
+  OS: Linux (x86_64-linux-gnu)
+  CPU: 96 × AMD EPYC 7352 24-Core Processor
+  WORD_SIZE: 64
+  LLVM: libLLVM-18.1.7 (ORCJIT, znver2)
+  GC: Built with stock GC
+Threads: 2 default, 1 interactive, 2 GC (on 96 virtual cores)
+Environment:
+  LD_LIBRARY_PATH = /scratch/software/packages/intel/mkl/2025.2/lib:/scratch/software/packages/intel/compiler/2025.2/opt/compiler/lib:/scratch/software/packages/intel/compiler/2025.2/lib:/scratch/software/packages/intel/tbb/2022.2/lib:/opt/software/packages/fftw/gnu/3.3.10/lib:/opt/cray/pe/papi/7.1.0.4/lib64:/opt/cray/libfabric/1.22.0/lib64
+  JULIA_DEPOT_PATH = /scratch/c_mrrecon/julia
+  LD_RUN_PATH = /opt/software/packages/fftw/gnu/3.3.10/lib
+  JULIA_NUM_THREADS = 2
+
+ =========================== MRIReco Reconstructions ========================= 
+
+MRIReco Direct reconstruction
+Starting memory benchmark run 1...
+Baseline memory: 72.99 MiB
+Memory monitoring finished after 3 samples, max memory: 5.5 KiB
+Starting memory benchmark run 2...
+Baseline memory: 73.01 MiB
+Memory monitoring finished after 20 samples, max memory: 3.0 MiB
+Starting memory benchmark run 3...
+Baseline memory: 73.01 MiB
+Memory monitoring finished after 19 samples, max memory: 3.0 MiB
+Median max Julia memory during execution over 3 runs: 3.0 MiB
+
+MRIReco Tikhonov regularization with CGNR
+Starting memory benchmark run 1...
+Baseline memory: 76.42 MiB
+Memory monitoring finished after 11 samples, max memory: 5.5 MiB
+Starting memory benchmark run 2...
+Baseline memory: 76.42 MiB
+Memory monitoring finished after 4 samples, max memory: 5.5 MiB
+Starting memory benchmark run 3...
+Baseline memory: 76.42 MiB
+Memory monitoring finished after 3 samples, max memory: 5.5 MiB
+Median max Julia memory during execution over 3 runs: 5.5 MiB
+
+MRIReco 2D Wavelet regularization with FISTA
+Starting memory benchmark run 1...
+Baseline memory: 79.32 MiB
+Memory monitoring finished after 141 samples, max memory: 7.51 MiB
+Starting memory benchmark run 2...
+Baseline memory: 79.32 MiB
+Memory monitoring finished after 100 samples, max memory: 7.5 MiB
+Starting memory benchmark run 3...
+Baseline memory: 79.32 MiB
+Memory monitoring finished after 162 samples, max memory: 7.5 MiB
+Median max Julia memory during execution over 3 runs: 7.5 MiB
+
+MRIReco 2D Total Variation regularization with ADMM
+Starting memory benchmark run 1...
+Baseline memory: 88.81 MiB
+Memory monitoring finished after 298 samples, max memory: 10.5 MiB
+Starting memory benchmark run 2...
+Baseline memory: 88.81 MiB
+Memory monitoring finished after 265 samples, max memory: 10.5 MiB
+Starting memory benchmark run 3...
+Baseline memory: 88.81 MiB
+Memory monitoring finished after 264 samples, max memory: 10.5 MiB
+Median max Julia memory during execution over 3 runs: 10.5 MiB
+
+ =========================== MriReconstructionToolbox Reconstructions ========================= 
+
+MRT Direct reconstruction 
+Starting memory benchmark run 1...
+Baseline memory: 90.65 MiB
+Memory monitoring finished after 3 samples, max memory: 2.0 MiB
+Starting memory benchmark run 2...
+Baseline memory: 90.65 MiB
+Memory monitoring finished after 4 samples, max memory: 1.5 MiB
+Starting memory benchmark run 3...
+Baseline memory: 90.65 MiB
+Memory monitoring finished after 2 samples, max memory: 0 byte
+Run 3: Not enough memory samples collected, ignoring this run.
+Starting memory benchmark run 4...
+Baseline memory: 90.65 MiB
+Memory monitoring finished after 2 samples, max memory: 0 byte
+Run 4: Not enough memory samples collected, ignoring this run.
+Starting memory benchmark run 5...
+Baseline memory: 90.65 MiB
+Memory monitoring finished after 3 samples, max memory: 2.0 MiB
+Median max Julia memory during execution over 3 runs: 2.0 MiB
+
+MRT Tikhonov regularization with CGNR
+Starting memory benchmark run 1...
+Baseline memory: 99.45 MiB
+Memory monitoring finished after 5 samples, max memory: 6.34 MiB
+Starting memory benchmark run 2...
+Baseline memory: 99.45 MiB
+Memory monitoring finished after 18 samples, max memory: 6.34 MiB
+Starting memory benchmark run 3...
+Baseline memory: 99.45 MiB
+Memory monitoring finished after 7 samples, max memory: 6.34 MiB
+Median max Julia memory during execution over 3 runs: 6.34 MiB
+
+MRT 2D Wavelet regularization with FISTA
+Starting memory benchmark run 1...
+Baseline memory: 102.84 MiB
+Memory monitoring finished after 145 samples, max memory: 7.17 MiB
+Starting memory benchmark run 2...
+Baseline memory: 102.84 MiB
+Memory monitoring finished after 101 samples, max memory: 7.17 MiB
+Starting memory benchmark run 3...
+Baseline memory: 102.84 MiB
+Memory monitoring finished after 73 samples, max memory: 7.17 MiB
+Median max Julia memory during execution over 3 runs: 7.17 MiB
+
+MRT 2D Total Variation regularization with ADMM
+Starting memory benchmark run 1...
+Baseline memory: 120.77 MiB
+Memory monitoring finished after 136 samples, max memory: 4.18 MiB
+Starting memory benchmark run 2...
+Baseline memory: 107.1 MiB
+Memory monitoring finished after 139 samples, max memory: 17.85 MiB
+Starting memory benchmark run 3...
+Baseline memory: 120.77 MiB
+Memory monitoring finished after 130 samples, max memory: 4.67 MiB
+Median max Julia memory during execution over 3 runs: 4.67 MiB
+
+MRT 2D Wavelet + 2D Total Variation regularization with ADMM
+Starting memory benchmark run 1...
+Baseline memory: 128.92 MiB
+Memory monitoring finished after 488 samples, max memory: 8.84 MiB
+Starting memory benchmark run 2...
+Baseline memory: 110.75 MiB
+Memory monitoring finished after 584 samples, max memory: 22.87 MiB
+Starting memory benchmark run 3...
+Baseline memory: 128.92 MiB
+Memory monitoring finished after 499 samples, max memory: 4.68 MiB
+Median max Julia memory during execution over 3 runs: 8.84 MiB
+
+ =========================== BART Reconstructions ========================= 
+BART Baseline memory
+Performing warm-up run...
+Running under Valgrind Massif...
+Peak memory usage: 3.44 MiB
+
+BART Direct reconstruction
+Performing warm-up run with reduced iterations ('pics -d0 -i2 /tmp/jl_aF8Gmv/in1 /tmp/jl_aF8Gmv/in2 /tmp/jl_aF8Gmv/out1')...
+Running under Valgrind Massif...
+Peak memory usage: 9.74 MiB
+
+BART Tikhonov regularization with CGNR
+Performing warm-up run with reduced iterations ('pics -d0 -i2 -l2 -r 0.5 /tmp/jl_Xr8Bh7/in1 /tmp/jl_Xr8Bh7/in2 /tmp/jl_Xr8Bh7/out1')...
+Running under Valgrind Massif...
+Peak memory usage: 9.75 MiB
+
+BART 2D Wavelet regularization with FISTA
+Performing warm-up run with reduced iterations ('pics -d4 -i2 -RW:3:0:0.05 /tmp/jl_9hClWo/in1 /tmp/jl_9hClWo/in2 /tmp/jl_9hClWo/out1')...
+Running under Valgrind Massif...
+Peak memory usage: 9.78 MiB
+
+BART 2D Total Variation regularization with ADMM
+Performing warm-up run with reduced iterations ('pics -d3 -i2 -RT:3:0:1.0 /tmp/jl_8KLdpK/in1 /tmp/jl_8KLdpK/in2 /tmp/jl_8KLdpK/out1')...
+Running under Valgrind Massif...
+Peak memory usage: 14.74 MiB
+
+BART 2D Wavelet + 2D Total Variation regularization with ADMM
+Performing warm-up run with reduced iterations ('pics -d3 -i2 -RW:3:0:1.0 -RT:3:0:1.0 /tmp/jl_j030PR/in1 /tmp/jl_j030PR/in2 /tmp/jl_j030PR/out1')...
+Running under Valgrind Massif...
+Peak memory usage: 16.25 MiB

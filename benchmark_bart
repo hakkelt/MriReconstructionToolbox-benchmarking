@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Path to the binary
+BART="bart"
+# Check if bart is available on PATH
+if ! command -v $BART &> /dev/null; then
+    echo "Error: $BART not found on PATH."
+    exit 1
+fi
+
+# Original arguments
+ARGS=("$@")
+
+# Loop over arguments and replace -i<something> with -i2
+PARAMS_MODIFIED=0
+for i in "${!ARGS[@]}"; do
+    if [[ "${ARGS[i]}" =~ ^-i[0-9]+$ ]]; then
+        ARGS[i]="-i2"
+        PARAMS_MODIFIED=1
+    fi
+done
+
+# Detect SLURM-provided CPU affinity
+AFFINITY_MASK=$(taskset -p $$ 2>/dev/null | awk -F: '{gsub(/ /, "", $2); print $2}')
+
+if [ -n "$AFFINITY_MASK" ]; then
+    echo "Applying SLURM CPU affinity mask: $AFFINITY_MASK"
+    RUN_CMD="taskset $AFFINITY_MASK"
+else
+    echo "No SLURM affinity detected, running normally."
+    RUN_CMD=""
+fi
+
+# Warm-up run
+if (( PARAMS_MODIFIED )); then
+    echo "Performing warm-up run with reduced iterations ('${ARGS[@]}')..."
+else
+    echo "Performing warm-up run..."
+fi
+$RUN_CMD $BART "${ARGS[@]}" >/dev/null
+
+# --- Run 3 times and measure runtime ---
+declare -a times=()
+if (( PARAMS_MODIFIED )); then
+    echo "Running '$BART' 3 times with original arguments ('$@')..."
+else
+    echo "Running '$BART' 3 times..."
+fi
+
+for i in {1..3}; do
+    echo "Run #$i..."
+    # /usr/bin/time outputs real time in seconds using format
+    runtime=$( { /usr/bin/time -f "%e" $RUN_CMD $BART "$@" >/dev/null; } 2>&1 )
+    echo "Runtime: ${runtime}s"
+    times+=("$runtime")
+done
+
+# Sort numbers
+sorted=($(printf "%s\n" "${times[@]}" | sort -n))
+
+# Number of elements
+n=${#sorted[@]}
+
+if (( n % 2 == 1 )); then
+    # Odd number of elements → middle one
+    median=${sorted[$((n/2))]}
+else
+    # Even number → average of the two middle ones
+    mid1=${sorted[$((n/2 - 1))]}
+    mid2=${sorted[$((n/2))]}
+    median=$(echo "scale=6; ($mid1 + $mid2) / 2" | bc -l)
+fi
+
+echo "Median runtime: $median s"
+
+rm -rf "$TMPDIR"
+

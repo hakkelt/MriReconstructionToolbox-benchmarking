@@ -1,0 +1,252 @@
+Multi-coil multi-slice Shepp-Logan Phantom Reconstruction Demo
+Data size: 256x256x30, coils: 8
+Julia Version 1.12.1
+Commit ba1e628ee49 (2025-10-17 13:02 UTC)
+Build Info:
+  Official https://julialang.org release
+Platform Info:
+  OS: Linux (x86_64-linux-gnu)
+  CPU: 128 × AMD EPYC 7763 64-Core Processor
+  WORD_SIZE: 64
+  LLVM: libLLVM-18.1.7 (ORCJIT, znver3)
+  GC: Built with stock GC
+Threads: 2 default, 1 interactive, 2 GC (on 128 virtual cores)
+Environment:
+  LD_LIBRARY_PATH = /scratch/software/packages/intel/mkl/2025.2/lib:/scratch/software/packages/intel/compiler/2025.2/opt/compiler/lib:/scratch/software/packages/intel/compiler/2025.2/lib:/scratch/software/packages/intel/tbb/2022.2/lib:/opt/software/packages/fftw/gnu/3.3.10/lib:/opt/cray/pe/papi/7.1.0.4/lib64:/opt/cray/libfabric/1.22.0/lib64
+  JULIA_DEPOT_PATH = /scratch/c_mrrecon/julia
+  LD_RUN_PATH = /opt/software/packages/fftw/gnu/3.3.10/lib
+  JULIA_NUM_THREADS = 2
+
+
+ =========================== MRIReco Reconstructions ========================= 
+
+MRIReco Direct reconstruction
+BenchmarkTools.Trial: 10 samples with 1 evaluation per sample.
+ Range (min … max):  190.235 ms … 492.396 ms  ┊ GC (min … max):  2.23% … 39.03%
+ Time  (median):     253.542 ms               ┊ GC (median):     6.51%
+ Time  (mean ± σ):   285.744 ms ±  97.591 ms  ┊ GC (mean ± σ):  20.04% ± 17.83%
+
+  ███      ██    █    █         █          █                  █  
+  ███▁▁▁▁▁▁██▁▁▁▁█▁▁▁▁█▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
+  190 ms           Histogram: frequency by time          492 ms <
+
+ Memory estimate: 620.09 MiB, allocs estimate: 12893.
+
+MRIReco Tikhonov regularization with CGNR
+BenchmarkTools.Trial: 10 samples with 1 evaluation per sample.
+ Range (min … max):  4.113 s …    4.689 s  ┊ GC (min … max): 10.99% … 15.57%
+ Time  (median):     4.466 s               ┊ GC (median):    10.89%
+ Time  (mean ± σ):   4.460 s ± 176.314 ms  ┊ GC (mean ± σ):  11.44% ±  1.53%
+
+  █                █      █     █  █   █     █       ██    █  
+  █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁█▁▁▁▁▁█▁▁█▁▁▁█▁▁▁▁▁█▁▁▁▁▁▁▁██▁▁▁▁█ ▁
+  4.11 s         Histogram: frequency by time         4.69 s <
+
+ Memory estimate: 4.21 GiB, allocs estimate: 295142.
+
+MRIReco 2D Wavelet regularization with FISTA
+BenchmarkTools.Trial: 6 samples with 1 evaluation per sample.
+ Range (min … max):  19.981 s …   20.434 s  ┊ GC (min … max): 5.16% … 5.66%
+ Time  (median):     20.145 s               ┊ GC (median):    5.25%
+ Time  (mean ± σ):   20.154 s ± 155.558 ms  ┊ GC (mean ± σ):  5.18% ± 0.73%
+
+  █       █           █ █  █                                █  
+  █▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁█▁█▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
+  20 s            Histogram: frequency by time         20.4 s <
+
+ Memory estimate: 5.79 GiB, allocs estimate: 3869422.
+
+MRIReco 2D Total Variation regularization with ADMM
+BenchmarkTools.Trial: 3 samples with 1 evaluation per sample.
+ Range (min … max):  45.673 s …   46.052 s  ┊ GC (min … max): 4.67% … 4.73%
+ Time  (median):     45.812 s               ┊ GC (median):    4.66%
+ Time  (mean ± σ):   45.845 s ± 191.668 ms  ┊ GC (mean ± σ):  4.69% ± 0.04%
+
+  █                    █                                    █  
+  █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
+  45.7 s          Histogram: frequency by time         46.1 s <
+
+ Memory estimate: 14.57 GiB, allocs estimate: 3159185.
+
+ =========================== MriReconstructionToolbox Reconstructions ========================= 
+
+MRT Direct reconstruction 
+BenchmarkTools.Trial: 10 samples with 1 evaluation per sample.
+ Range (min … max):  302.163 ms … 636.715 ms  ┊ GC (min … max):  1.17% … 47.82%
+ Time  (median):     348.933 ms               ┊ GC (median):     1.71%
+ Time  (mean ± σ):   396.608 ms ± 116.392 ms  ┊ GC (mean ± σ):  18.55% ± 19.87%
+
+  ██▁           ▁▁                    ▁ ▁                     ▁  
+  ███▁▁▁▁▁▁▁▁▁▁▁██▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
+  302 ms           Histogram: frequency by time          637 ms <
+
+ Memory estimate: 750.17 MiB, allocs estimate: 2001.
+
+MRT Tikhonov regularization with CGNR
+BenchmarkTools.Trial: 10 samples with 1 evaluation per sample.
+ Range (min … max):  1.034 s …    1.728 s  ┊ GC (min … max): 6.64% … 19.88%
+ Time  (median):     1.112 s               ┊ GC (median):    6.46%
+ Time  (mean ± σ):   1.205 s ± 221.444 ms  ┊ GC (mean ± σ):  7.69% ±  4.83%
+
+     █                                                        
+  ▇▁▁█▇▁▁▇▁▁▇▁▁▇▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▇▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▇ ▁
+  1.03 s         Histogram: frequency by time         1.73 s <
+
+ Memory estimate: 1.69 GiB, allocs estimate: 61899.
+
+MRT 2D Wavelet regularization with FISTA
+BenchmarkTools.Trial: 10 samples with 1 evaluation per sample.
+ Range (min … max):  12.021 s …   12.577 s  ┊ GC (min … max): 3.05% … 5.88%
+ Time  (median):     12.421 s               ┊ GC (median):    5.17%
+ Time  (mean ± σ):   12.353 s ± 214.282 ms  ┊ GC (mean ± σ):  4.62% ± 1.28%
+
+  █  █            █     █                  █ █       █    ███  
+  █▁▁█▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁█▁▁▁▁▁▁▁█▁▁▁▁███ ▁
+  12 s            Histogram: frequency by time         12.6 s <
+
+ Memory estimate: 3.27 GiB, allocs estimate: 2674629.
+
+MRT 3D Wavelet regularization with FISTA
+BenchmarkTools.Trial: 4 samples with 1 evaluation per sample.
+ Range (min … max):  31.806 s …   32.279 s  ┊ GC (min … max): 1.17% … 1.21%
+ Time  (median):     32.097 s               ┊ GC (median):    1.15%
+ Time  (mean ± σ):   32.070 s ± 213.657 ms  ┊ GC (mean ± σ):  1.15% ± 0.05%
+
+  █                      █                         █        █  
+  █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁█ ▁
+  31.8 s          Histogram: frequency by time         32.3 s <
+
+ Memory estimate: 3.34 GiB, allocs estimate: 2233316.
+
+MRT 2D Total Variation regularization with ADMM
+BenchmarkTools.Trial: 4 samples with 1 evaluation per sample.
+ Range (min … max):  32.062 s …   32.632 s  ┊ GC (min … max): 6.85% … 7.26%
+ Time  (median):     32.380 s               ┊ GC (median):    6.89%
+ Time  (mean ± σ):   32.363 s ± 236.305 ms  ┊ GC (mean ± σ):  6.96% ± 0.22%
+
+  █                           █        █                    █  
+  █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
+  32.1 s          Histogram: frequency by time         32.6 s <
+
+ Memory estimate: 15.55 GiB, allocs estimate: 16123719.
+
+MRT 3D Total Variation regularization with ADMM
+BenchmarkTools.Trial: 2 samples with 1 evaluation per sample.
+ Range (min … max):  66.052 s …   66.244 s  ┊ GC (min … max): 4.91% … 5.11%
+ Time  (median):     66.148 s               ┊ GC (median):    5.01%
+ Time  (mean ± σ):   66.148 s ± 135.183 ms  ┊ GC (mean ± σ):  5.01% ± 0.14%
+
+  █                                                         █  
+  █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
+  66.1 s          Histogram: frequency by time         66.2 s <
+
+ Memory estimate: 25.65 GiB, allocs estimate: 15867235.
+
+MRT 2D Wavelet + 2D Total Variation regularization with ADMM
+BenchmarkTools.Trial: 3 samples with 1 evaluation per sample.
+ Range (min … max):  53.715 s …   54.023 s  ┊ GC (min … max): 4.07% … 4.27%
+ Time  (median):     53.849 s               ┊ GC (median):    4.28%
+ Time  (mean ± σ):   53.862 s ± 154.409 ms  ┊ GC (mean ± σ):  4.25% ± 0.17%
+
+  █                        █                                █  
+  █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█ ▁
+  53.7 s          Histogram: frequency by time           54 s <
+
+ Memory estimate: 16.46 GiB, allocs estimate: 27229787.
+
+ =========================== BART Reconstructions ========================= 
+BART startup time
+Applying SLURM CPU affinity mask: e0000000000000000000000000000000
+Performing warm-up run...
+Running 'bart' 3 times...
+Run #1...
+Runtime: 0.02s
+Run #2...
+Runtime: 0.01s
+Run #3...
+Runtime: 0.01s
+Median runtime: 0.01 s
+
+BART Direct reconstruction
+Applying SLURM CPU affinity mask: e0000000000000000000000000000000
+Performing warm-up run with reduced iterations ('pics -d0 -i2 /tmp/jl_IkmhfZ/in1 /tmp/jl_IkmhfZ/in2 /tmp/jl_IkmhfZ/out1')...
+Running 'bart' 3 times with original arguments ('pics -d0 -i1 /tmp/jl_IkmhfZ/in1 /tmp/jl_IkmhfZ/in2 /tmp/jl_IkmhfZ/out1')...
+Run #1...
+Runtime: 2.27s
+Run #2...
+Runtime: 2.22s
+Run #3...
+Runtime: 2.08s
+Median runtime: 2.22 s
+
+BART Tikhonov regularization with CGNR
+Applying SLURM CPU affinity mask: e0000000000000000000000000000000
+Performing warm-up run with reduced iterations ('pics -d0 -i2 -l2 -r 0.5 /tmp/jl_ClPzY3/in1 /tmp/jl_ClPzY3/in2 /tmp/jl_ClPzY3/out1')...
+Running 'bart' 3 times with original arguments ('pics -d0 -i20 -l2 -r 0.5 /tmp/jl_ClPzY3/in1 /tmp/jl_ClPzY3/in2 /tmp/jl_ClPzY3/out1')...
+Run #1...
+Runtime: 13.30s
+Run #2...
+Runtime: 13.47s
+Run #3...
+Runtime: 13.42s
+Median runtime: 13.42 s
+
+BART 2D Wavelet regularization with FISTA
+Applying SLURM CPU affinity mask: e0000000000000000000000000000000
+Performing warm-up run with reduced iterations ('pics -d0 -i2 -RW:3:0:0.05 /tmp/jl_8E3Ho4/in1 /tmp/jl_8E3Ho4/in2 /tmp/jl_8E3Ho4/out1')...
+Running 'bart' 3 times with original arguments ('pics -d0 -i50 -RW:3:0:0.05 /tmp/jl_8E3Ho4/in1 /tmp/jl_8E3Ho4/in2 /tmp/jl_8E3Ho4/out1')...
+Run #1...
+Runtime: 37.08s
+Run #2...
+Runtime: 36.57s
+Run #3...
+Runtime: 37.34s
+Median runtime: 37.08 s
+
+BART 3D Wavelet regularization with FISTA
+Applying SLURM CPU affinity mask: e0000000000000000000000000000000
+Performing warm-up run with reduced iterations ('pics -d0 -i2 -RW:1027:0:0.05 /tmp/jl_P9K4kV/in1 /tmp/jl_P9K4kV/in2 /tmp/jl_P9K4kV/out1')...
+Running 'bart' 3 times with original arguments ('pics -d0 -i50 -RW:1027:0:0.05 /tmp/jl_P9K4kV/in1 /tmp/jl_P9K4kV/in2 /tmp/jl_P9K4kV/out1')...
+Run #1...
+Runtime: 36.48s
+Run #2...
+Runtime: 36.55s
+Run #3...
+Runtime: 36.27s
+Median runtime: 36.48 s
+
+BART 2D Total Variation regularization with ADMM
+Applying SLURM CPU affinity mask: e0000000000000000000000000000000
+Performing warm-up run with reduced iterations ('pics -d0 -i2 -RT:3:0:3.0 /tmp/jl_6kSmEE/in1 /tmp/jl_6kSmEE/in2 /tmp/jl_6kSmEE/out1')...
+Running 'bart' 3 times with original arguments ('pics -d0 -i200 -RT:3:0:3.0 /tmp/jl_6kSmEE/in1 /tmp/jl_6kSmEE/in2 /tmp/jl_6kSmEE/out1')...
+Run #1...
+Runtime: 218.76s
+Run #2...
+Runtime: 221.45s
+Run #3...
+Runtime: 222.45s
+Median runtime: 221.45 s
+
+BART 3D Total Variation regularization with ADMM
+Applying SLURM CPU affinity mask: e0000000000000000000000000000000
+Performing warm-up run with reduced iterations ('pics -d0 -i2 -RT:1027:0:70.0 /tmp/jl_wN46Wl/in1 /tmp/jl_wN46Wl/in2 /tmp/jl_wN46Wl/out1')...
+Running 'bart' 3 times with original arguments ('pics -d0 -i200 -RT:1027:0:70.0 /tmp/jl_wN46Wl/in1 /tmp/jl_wN46Wl/in2 /tmp/jl_wN46Wl/out1')...
+Run #1...
+Runtime: 150.51s
+Run #2...
+Runtime: 149.94s
+Run #3...
+Runtime: 152.78s
+Median runtime: 150.51 s
+
+BART 2D Wavelet + 2D Total Variation regularization with ADMM
+Applying SLURM CPU affinity mask: e0000000000000000000000000000000
+Performing warm-up run with reduced iterations ('pics -d0 -i2 -RW:3:0:0.5 -RT:3:0:0.5 /tmp/jl_tzyxFs/in1 /tmp/jl_tzyxFs/in2 /tmp/jl_tzyxFs/out1')...
+Running 'bart' 3 times with original arguments ('pics -d0 -i200 -RW:3:0:0.5 -RT:3:0:0.5 /tmp/jl_tzyxFs/in1 /tmp/jl_tzyxFs/in2 /tmp/jl_tzyxFs/out1')...
+Run #1...
+Runtime: 168.95s
+Run #2...
+Runtime: 170.97s
+Run #3...
+Runtime: 170.55s
+Median runtime: 170.55 s

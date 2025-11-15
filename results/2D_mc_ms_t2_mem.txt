@@ -1,0 +1,52 @@
+Multi-coil multi-slice Shepp-Logan Phantom Reconstruction Demo
+Data size: 256x256x30, coils: 8
+Julia Version 1.12.1
+Commit ba1e628ee49 (2025-10-17 13:02 UTC)
+Build Info:
+  Official https://julialang.org release
+Platform Info:
+  OS: Linux (x86_64-linux-gnu)
+  CPU: 128 × AMD EPYC 7763 64-Core Processor
+  WORD_SIZE: 64
+  LLVM: libLLVM-18.1.7 (ORCJIT, znver3)
+  GC: Built with stock GC
+Threads: 2 default, 1 interactive, 2 GC (on 128 virtual cores)
+Environment:
+  LD_LIBRARY_PATH = /scratch/software/packages/intel/mkl/2025.2/lib:/scratch/software/packages/intel/compiler/2025.2/opt/compiler/lib:/scratch/software/packages/intel/compiler/2025.2/lib:/scratch/software/packages/intel/tbb/2022.2/lib:/opt/software/packages/fftw/gnu/3.3.10/lib:/opt/cray/pe/papi/7.1.0.4/lib64:/opt/cray/libfabric/1.22.0/lib64
+  JULIA_DEPOT_PATH = /scratch/c_mrrecon/julia
+  LD_RUN_PATH = /opt/software/packages/fftw/gnu/3.3.10/lib
+  JULIA_NUM_THREADS = 2
+
+
+ =========================== MRIReco Reconstructions ========================= 
+
+MRIReco Direct reconstruction
+Starting memory benchmark run 1...
+Baseline memory: 552.75 MiB
+Memory monitoring finished after 370 samples, max memory: 122.68 MiB
+Starting memory benchmark run 2...
+Baseline memory: 552.76 MiB
+Memory monitoring finished after 303 samples, max memory: 123.0 MiB
+Starting memory benchmark run 3...
+Baseline memory: 552.76 MiB
+Memory monitoring finished after 371 samples, max memory: 123.17 MiB
+Median max Julia memory during execution over 3 runs: 123.0 MiB
+
+MRIReco Tikhonov regularization with CGNR
+Starting memory benchmark run 1...
+Baseline memory: 577.96 MiB
+Memory monitoring finished after 6229 samples, max memory: 191.97 MiB
+Starting memory benchmark run 2...
+Baseline memory: 577.96 MiB
+Memory monitoring finished after 6403 samples, max memory: 190.97 MiB
+Starting memory benchmark run 3...
+Baseline memory: 577.96 MiB
+Memory monitoring finished after 6489 samples, max memory: 190.97 MiB
+Median max Julia memory during execution over 3 runs: 190.97 MiB
+
+MRIReco 2D Wavelet regularization with FISTA
+Starting memory benchmark run 1...
+Baseline memory: 580.8 MiB
+Memory monitoring finished after 24305 samples, max memory: 192.98 MiB
+Starting memory benchmark run 2...
+Baseline memory: 580.8 MiB

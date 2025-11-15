@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Path to the binary
+BART="bart"
+# Check if bart is available on PATH
+if ! command -v $BART &> /dev/null; then
+    echo "Error: $BART not found on PATH."
+    exit 1
+fi
+
+# Original arguments
+ARGS=("$@")
+
+# Loop over arguments and replace -i<something> with -i2
+PARAMS_MODIFIED=0
+for i in "${!ARGS[@]}"; do
+    if [[ "${ARGS[i]}" =~ ^-i[0-9]+$ ]]; then
+        ARGS[i]="-i2"
+        PARAMS_MODIFIED=1
+    fi
+done
+
+# Warm-up run
+if (( PARAMS_MODIFIED )); then
+    echo "Performing warm-up run with reduced iterations ('${ARGS[@]}')..."
+else
+    echo "Performing warm-up run..."
+fi
+$BART "${ARGS[@]}" >/dev/null
+
+# --- Memory profiling with Valgrind Massif ---
+echo "Running under Valgrind Massif..."
+
+TMPDIR=$(mktemp -d)
+pushd "$TMPDIR" >/dev/null
+
+valgrind --tool=massif --massif-out-file=massif.out "$BART" "${ARGS[@]}" >/dev/null 2>&1
+
+# Find peak memory usage
+export LC_ALL=C
+peak_bytes=$(ms_print massif.out | grep -E '^ [0-9]+' | tr -s ' ' | cut -d ' ' -f 4 | sed 's/,//g' | sort -t= -k1 -nr | head -n1)
+peak_mb=$(echo "scale=2; $peak_bytes/1024/1024" | bc -l)
+
+echo "Peak memory usage: ${peak_mb} MB"
+
+popd >/dev/null
+rm -rf "$TMPDIR"
+
